@@ -2,7 +2,7 @@
 
 ## 1. Який курс і чому обрав
 
-**Курс:** *Claude Code: AI-Augmented Development Workflows* (Anthropic — офіційна документація + lesson series по Claude Code: hooks, MCP, Claude Agent SDK, GitHub Actions інтеграція).
+**Курс:** *Claude Code in Action: Master AI-Powered Development* (Anthropic — офіційна документація + lesson series по Claude Code: hooks, MCP, Claude Agent SDK, GitHub Actions інтеграція).
 
 **Чому саме він:**
 - На першому міні-проекті (EuroTicket) я вже активно користувався Claude Code як помічником, але робив це "наївно" — просто переписувався з моделлю, але бачив, що викладачі і не тільки вже досить відійшли від повністю ручного написання коду, а почали використовувати такі речі як Cursor, Claude Code, Antigravity, CodeX тощо.
