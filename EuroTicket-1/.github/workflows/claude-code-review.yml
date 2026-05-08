@@ -1,0 +1,51 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  claude-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        working-directory: EuroTicket-1
+        run: pip install -r requirements.txt
+
+      - name: Run Claude Code Review
+        id: claude-review
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          direct_prompt: |
+            Review this pull request. Focus on:
+
+            - **Correctness**: bugs, race conditions, error handling, edge cases
+            - **Flask idioms**: Blueprint registration, application factory pattern (`create_app()`),
+              SQLAlchemy session lifecycle (per-request session on `g.db_session`,
+              closed in `teardown_appcontext`), JSON response shapes
+            - **Database**: queries against the schema; SessionLocal pulled from `app.config['SESSION_FACTORY']`
+            - **Security**: this app proxies the authenticated PKP API. The key lives in `EuroTicket-1/.env`
+              (gitignored). Flag any change that risks leaking it (logs, error messages, commits, frontend exposure).
+              Same for `DATABASE_URL`.
+            - **UI contract**: `services/map_builder.py` injects inline JS that reads marker tooltips formatted
+              `"<name> (Платформ: N)"`. Frontend JS controls the iframe via
+              `postMessage({type: 'HIGHLIGHT_STATIONS', ...})`. Changes to either side of this contract must be paired.
+            - **Style**: comments only on genuinely complex code (project convention — see CLAUDE.md). UI text in Ukrainian.
+
+            Skip nitpicks unless they meaningfully affect correctness or security. Be concrete — point at file and line.
