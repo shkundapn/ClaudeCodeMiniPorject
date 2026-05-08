@@ -236,3 +236,10 @@ EuroTicket_2.db
 
 #for me
 *.json
+!.mcp.json
+!sdk/package.json
+!sdk/tsconfig.json
+
+# SDK build artifacts
+sdk/node_modules/
+sdk/package-lock.json
